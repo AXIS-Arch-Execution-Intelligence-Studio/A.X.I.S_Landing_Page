@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en" data-theme="dark" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>A.X.I.S. — The company brain for your coding agents</title>
+    <meta
+      name="description"
+      content="A.X.I.S. turns the decisions buried in Slack and GitHub into a traceability graph and serves it to your coding agents over MCP, so the code they write respects what your team already agreed."
+    />
+    <meta name="theme-color" content="#0a0f0d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="A.X.I.S. — The company brain for your coding agents" />
+    <meta property="og:description" content="Your coding agents haven't read the thread. A.X.I.S. makes sure they do. Join the waitlist." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Runs before first paint: applies the saved theme (dark by default) and flags JS. -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        try {
+          var t = localStorage.getItem('axis-theme');
+          d.setAttribute('data-theme', t === 'light' || t === 'dark' ? t : 'dark');
+        } catch (e) {}
+        d.classList.remove('no-js');
+        d.classList.add('js');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce) {
+          d.classList.add('intro-pending');
+          var seen = false;
+          try { seen = sessionStorage.getItem('axis-intro') === '1'; } catch (e) {}
+          if (!seen) d.classList.add('loader-on');
+        }
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta && d.getAttribute('data-theme') === 'light') meta.setAttribute('content', '#f5f7f4');
+      })();
+    </script>
+  </head>
+
+  <body>
+    <!-- Shared glyphs: the A.X.I.S. mark (from the app) and the icons the app uses. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="axis-mark" viewBox="0 0 500 500" fill="none">
+        <g stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M92 385H168L248 232L330 385H408L248 82Z" />
+          <path d="M188 306H308" />
+        </g>
+        <circle cx="248" cy="228" r="20" fill="currentColor" />
+      </symbol>
+      <symbol id="logo-slack" viewBox="0 0 24 24" fill="currentColor"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></symbol>
+      <symbol id="logo-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.921.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" />
+        <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" />
+      </symbol>
+      <symbol id="i-workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" />
+      </symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22v-5" /><path d="M9 8V2" /><path d="M15 8V2" /><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+      </symbol>
+      <symbol id="i-log" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />
+      </symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4" />
+      </symbol>
+      <symbol id="i-slack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M9 3 7 21M17 3l-2 18M4 9h17M3 15h17" />
+      </symbol>
+      <symbol id="i-pr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M13 6h3a2 2 0 0 1 2 2v7" /><path d="M6 9v12" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
+      </symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6 9 17l-5-5" />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="chapter" data-chapter aria-hidden="true"><b data-chapter-n>01</b><span data-chapter-t>The gap</span></div>
+
+    <!-- Intro loader -->
+    <div class="loader" aria-hidden="true">
+      <i class="loader__h"></i>
+      <i class="loader__v"></i>
+      <div class="loader__core" data-loader-core>
+        <svg class="loader__svg" viewBox="0 0 580 200" fill="none">
+          <g class="lg-edges">
+            <path data-le="l" d="M76 52 H150 Q158 52 158 60 V92 Q158 100 166 100 H262" />
+            <path data-le="l" d="M76 100 H262" />
+            <path data-le="l" d="M76 148 H150 Q158 148 158 140 V108 Q158 100 166 100 H262" />
+            <path data-le="r" d="M318 100 H414 Q422 100 422 92 V60 Q422 52 430 52 H504" />
+            <path data-le="r" d="M318 100 H504" />
+            <path data-le="r" d="M318 100 H414 Q422 100 422 108 V140 Q422 148 430 148 H504" />
+          </g>
+          <g class="lg-pk"></g>
+          <g class="lg-nodes">
+            <rect data-ln="l" x="68" y="48" width="8" height="8" rx="1.5" />
+            <rect data-ln="l" x="68" y="96" width="8" height="8" rx="1.5" />
+            <rect data-ln="l" x="68" y="144" width="8" height="8" rx="1.5" />
+            <rect data-ln="r" x="504" y="48" width="8" height="8" rx="1.5" />
+            <rect data-ln="r" x="504" y="96" width="8" height="8" rx="1.5" />
+            <rect data-ln="r" x="504" y="144" width="8" height="8" rx="1.5" />
+          </g>
+          <g class="lg-labels">
+            <text data-lt="l" class="lg-h" x="72" y="26" text-anchor="middle">SOURCES</text>
+            <text data-lt="r" class="lg-h" x="508" y="26" text-anchor="middle">AGENTS</text>
+            <text data-lt="l" class="lg-t" x="58" y="55" text-anchor="end">Slack</text>
+            <text data-lt="l" class="lg-t" x="58" y="103" text-anchor="end">GitHub</text>
+            <text data-lt="l" class="lg-t" x="58" y="151" text-anchor="end">Docs</text>
+            <text data-lt="r" class="lg-t" x="522" y="55" text-anchor="start">Claude Code</text>
+            <text data-lt="r" class="lg-t" x="522" y="103" text-anchor="start">Cursor</text>
+            <text data-lt="r" class="lg-t" x="522" y="151" text-anchor="start">Antigravity</text>
+          </g>
+          <g class="lg-mark" transform="translate(290 100) scale(0.22) translate(-250 -250)">
+            <path data-lm d="M92 385H168L248 232L330 385H408L248 82Z" />
+            <path data-lm d="M188 306H308" />
+            <circle data-ldot cx="248" cy="228" r="20" />
+          </g>
+        </svg>
+        <div class="loader__word" data-loader-word>A.X.I.S.</div>
+        <div class="loader__bar"><i data-loader-bar></i></div>
+      </div>
+      <div class="loader__meta">
+        <span class="loader__status"><b></b><span data-loader-status>Connecting sources</span></span>
+        <span class="loader__count" data-loader-count>000</span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="nav" data-nav data-intro>
+      <div class="nav__in">
+        <a class="brand" href="#top" aria-label="A.X.I.S. home">
+          <svg width="24" height="24" aria-hidden="true"><use href="#axis-mark" /></svg>
+          <span class="brand__name">A.X.I.S.</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Primary">
+          <a href="#problem" data-link>The gap</a>
+          <a href="#how" data-link>How it works</a>
+          <a href="#principles" data-link>Principles</a>
+          <a href="#faq" data-link>FAQ</a>
+        </nav>
+
+        <div class="nav__end">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" class="theme-icon">
+              <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+            </svg>
+          </button>
+          <a class="btn btn--sm btn--primary nav__cta" href="#waitlist" data-magnetic>
+            <span class="btn__label">Join waitlist</span>
+          </a>
+          <button class="icon-btn menu-btn" type="button" data-menu-btn aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <div class="nav__progress" data-progress aria-hidden="true"></div>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="menu" id="menu" data-menu aria-hidden="true">
+      <nav class="menu__links" aria-label="Mobile">
+        <a href="#problem" data-menu-link><span>01</span>The gap</a>
+        <a href="#how" data-menu-link><span>02</span>How it works</a>
+        <a href="#principles" data-menu-link><span>03</span>Principles</a>
+        <a href="#faq" data-menu-link><span>04</span>FAQ</a>
+        <a href="#waitlist" data-menu-link><span>05</span>Join waitlist</a>
+      </nav>
+    </div>
+
+    <main id="main">
+      <!-- Hero + app tour: the window below grows to a big display as you start scrolling -->
+      <section class="hero tour" id="top" data-hero data-tour>
+        <div class="hero__grid" aria-hidden="true" data-intro></div>
+        <div class="hero__axes" aria-hidden="true" data-axes data-intro>
+          <i class="ax ax--v" data-ax-v></i>
+          <i class="ax ax--h" data-ax-h></i>
+          <div class="ax__pt" data-ax-pt><b class="ax__dot"></b></div>
+        </div>
+
+        <div class="wrap hero__in" data-hero-content>
+          <p class="hero__kicker" data-intro><i></i><span><b></b>Early access</span><i></i></p>
+
+          <h1 class="hero__title" data-hero-title>Your coding agents haven't <span class="hl">read the thread.</span></h1>
+
+          <p class="hero__sub" data-intro>
+            A.X.I.S. turns the decisions buried in Slack and GitHub into a graph that Claude Code, Cursor and Antigravity check before they write a line.
+          </p>
+
+          <div class="hero__cta" data-intro>
+            <form class="wl" data-waitlist data-source="hero" novalidate>
+              <label class="sr-only" for="email-hero">Email address</label>
+              <div class="wl__field">
+                <input id="email-hero" class="wl__input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required />
+                <input class="wl__hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <button class="btn btn--primary wl__btn" type="submit" data-magnetic>
+                  <span class="btn__label">Join waitlist</span>
+                  <span class="btn__spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="wl__msg" role="status" aria-live="polite"></p>
+            </form>
+            <p class="hero__note">One email when your invite is ready. Nothing else.</p>
+          </div>
+
+          <!-- Inputs flow into A.X.I.S., and the agents it answers sit on the other side. -->
+          <div class="hero__feed" data-intro data-hfeed aria-hidden="true">
+            <svg class="hf--d" viewBox="0 0 1000 100" fill="none">
+              <svg x="0" y="10" width="16" height="16" class="hf-ic"><use href="#logo-slack"/></svg><text class="hf-t" x="25" y="22">Slack</text>
+              <svg x="0" y="42" width="16" height="16" class="hf-ic"><use href="#logo-github"/></svg><text class="hf-t" x="25" y="54">GitHub</text>
+              <svg x="0" y="74" width="16" height="16" class="hf-ic"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 1.5h6l3 3v10H3zM9 1.5v3h3M5.5 8h5M5.5 10.5h5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></svg><text class="hf-t" x="25" y="86">SRS.pdf</text>
+              <path class="hf-l" data-in d="M118 18C300 18 330 50 482 50"/>
+              <path class="hf-l" data-in d="M118 50H482"/>
+              <path class="hf-l" data-in d="M118 82C300 82 330 50 482 50"/>
+              <path class="hf-l" data-out d="M518 50C670 50 700 18 872 18"/>
+              <path class="hf-l" data-out d="M518 50H872"/>
+              <path class="hf-l" data-out d="M518 50C670 50 700 82 872 82"/>
+              <path class="hf-l hf-l--stem" data-stem d="M500 67V100"/>
+              <rect class="hf-hub" x="482" y="33" width="36" height="34" rx="5"/>
+              <path class="hf-mark" d="M491 59 500 41 509 59M494 53H506"/>
+              <g class="hf-lbl"><rect class="hf-sq" x="886" y="15.5" width="5" height="5"/><text class="hf-t" x="900" y="22">Claude Code</text>
+              <rect class="hf-sq" x="886" y="47.5" width="5" height="5"/><text class="hf-t" x="900" y="54">Cursor</text>
+              <rect class="hf-sq" x="886" y="79.5" width="5" height="5"/><text class="hf-t" x="900" y="86">Antigravity</text></g>
+              <g class="hf-xpos"><g class="hf-x"><circle r="7"/><path d="M-2.8-2.8l5.6 5.6M2.8-2.8l-5.6 5.6"/><text x="12" y="-8">blocked · D-014</text></g></g>
+              <circle class="hf-pk hf-pk--in"/><circle class="hf-pk hf-pk--in"/><circle class="hf-pk hf-pk--in"/>
+              <circle class="hf-pk hf-pk--bad"/><circle class="hf-pk hf-pk--out"/><circle class="hf-pk hf-pk--out"/>
+            </svg>
+            <svg class="hf--m" viewBox="0 0 340 98" fill="none">
+              <svg x="0" y="9" width="14" height="14" class="hf-ic"><use href="#logo-slack"/></svg>
+              <svg x="0" y="42" width="14" height="14" class="hf-ic"><use href="#logo-github"/></svg>
+              <svg x="0" y="75" width="14" height="14" class="hf-ic"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 1.5h6l3 3v10H3zM9 1.5v3h3M5.5 8h5M5.5 10.5h5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></svg>
+              <path class="hf-l" data-in d="M24 16C80 16 90 49 136 49"/>
+              <path class="hf-l" data-in d="M24 49H136"/>
+              <path class="hf-l" data-in d="M24 82C80 82 90 49 136 49"/>
+              <path class="hf-l" data-out d="M164 49C204 49 212 16 254 16"/>
+              <path class="hf-l" data-out d="M164 49H254"/>
+              <path class="hf-l" data-out d="M164 49C204 49 212 82 254 82"/>
+              <path class="hf-l hf-l--stem" data-stem d="M150 64V98"/>
+              <rect class="hf-hub" x="136" y="34" width="28" height="30" rx="4"/>
+              <path class="hf-mark" d="M143 56 150 41 157 56M145.5 51.5H154.5"/>
+              <g class="hf-lbl"><rect class="hf-sq" x="260" y="13.5" width="5" height="5"/><text class="hf-t" x="270" y="19.6">Claude Code</text><rect class="hf-sq" x="260" y="46.5" width="5" height="5"/><text class="hf-t" x="270" y="52.6">Cursor</text><rect class="hf-sq" x="260" y="79.5" width="5" height="5"/><text class="hf-t" x="270" y="85.6">Antigravity</text></g>
+              <g class="hf-xpos"><g class="hf-x"><circle r="6"/><path d="M-2.3-2.3l4.6 4.6M2.3-2.3l-4.6 4.6"/><text x="11" y="-7">blocked · D-014</text></g></g>
+              <circle class="hf-pk hf-pk--in"/><circle class="hf-pk hf-pk--in"/><circle class="hf-pk hf-pk--in"/>
+              <circle class="hf-pk hf-pk--bad"/><circle class="hf-pk hf-pk--out"/><circle class="hf-pk hf-pk--out"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Captions for the tour (desktop): one per screen -->
+        <div class="wrap tour__cap" data-capwrap>
+          <div class="tour__caps">
+            <div class="cap" data-cap>
+              <p class="cap__n"><b>01</b> / 06 · Structural architecture</p>
+              <p class="cap__t">Draw the system you intend.</p>
+              <p class="cap__d">Services and data stores, drawn once. Saving derives rules like “only Ledger Service may touch Postgres”.</p>
+            </div>
+            <div class="cap" data-cap>
+              <p class="cap__n"><b>02</b> / 06 · Developmental architecture</p>
+              <p class="cap__t">Set the order of work.</p>
+              <p class="cap__d">Stages and dependencies, with circular ones rejected before they reach anyone's plan.</p>
+            </div>
+            <div class="cap" data-cap>
+              <p class="cap__n"><b>03</b> / 06 · Knowledge Hub</p>
+              <p class="cap__t">Every rule, with its source.</p>
+              <p class="cap__d">Decisions from Slack, GitHub and your documents, kept as rules. The newest wins; older ones are marked superseded.</p>
+            </div>
+            <div class="cap" data-cap>
+              <p class="cap__n"><b>04</b> / 06 · Integrations</p>
+              <p class="cap__t">Connect where decisions happen.</p>
+              <p class="cap__d">Slack and GitHub over read-only OAuth. You pick the channels and repos; sources stay in sync.</p>
+            </div>
+            <div class="cap" data-cap>
+              <p class="cap__n"><b>05</b> / 06 · Developer &amp; MCP</p>
+              <p class="cap__t">One key, one snippet.</p>
+              <p class="cap__d">A revocable key per developer. Paste one line into Claude Code, Cursor or Antigravity.</p>
+            </div>
+            <div class="cap" data-cap>
+              <p class="cap__n"><b>06</b> / 06 · Audit logs</p>
+              <p class="cap__t">Every answer on record.</p>
+              <p class="cap__d">Each yes and no from an agent is logged with the rule, the agent and the key used.</p>
+            </div>
+          </div>
+          <div class="tour__dots" data-dots aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="wrap hero__shot" data-intro>
+          <div class="appwin" data-appwin aria-hidden="true">
+            <div class="appwin__bar">
+              <span class="appwin__brand"><svg width="20" height="20"><use href="#axis-mark" /></svg><b>A.X.I.S.</b></span>
+              <i class="appwin__sep"></i>
+              <span class="appwin__proj"><span class="dot"></span>Meridian Pay</span>
+              <span class="appwin__note">Sample data</span>
+              <span class="appwin__avatar"><svg width="15" height="15"><use href="#i-user" /></svg></span>
+            </div>
+            <div class="appwin__body">
+              <aside class="appwin__side">
+                <p>Meridian Pay</p>
+                <ul>
+                  <li data-nav="0" class="is-on"><svg><use href="#i-network" /></svg>Structural Architecture</li>
+                  <li data-nav="1"><svg><use href="#i-workflow" /></svg>Developmental Architecture</li>
+                  <li data-nav="2"><svg><use href="#i-file" /></svg>Documents &amp; SRS</li>
+                  <li data-nav="3"><svg><use href="#i-plug" /></svg>Integrations</li>
+                  <li data-nav="4"><svg><use href="#i-key" /></svg>Developer &amp; MCP</li>
+                  <li data-nav="5"><svg><use href="#i-log" /></svg>Audit Logs</li>
+                </ul>
+              </aside>
+
+              <div class="appwin__main">
+                <!-- 0 · Structural -->
+                <div class="scr scr--fill" data-scr>
+                  <div class="scr__top">
+                    <div><h3 class="scr__t">Structural Architecture</h3><p class="scr__d">Draw the system you intend to build. Saving a version derives the rules your agents must follow.</p></div>
+                    <div class="scr__act"><span class="btn btn--sm btn--secondary">Constraints (3)</span><span class="btn btn--sm btn--primary" data-save><span data-save-t>Save version</span><i class="save-ring" data-ring></i></span></div>
+                  </div>
+                  <div class="cv">
+                    <svg class="dg" viewBox="0 0 740 300" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <g class="dg__layers">
+              <text class="dg__layer" data-dl x="80" y="22">CLIENT</text>
+              <text class="dg__layer" data-dl x="273" y="22">GATEWAY</text>
+              <text class="dg__layer" data-dl x="467" y="22">SERVICES</text>
+              <text class="dg__layer" data-dl x="660" y="22">DATA</text>
+              <line class="dg__sep" x1="20" x2="720" y1="34" y2="34" />
+            </g>
+            <g class="dg__edges">
+              <path class="dg__e" data-de d="M140 170 H213" />
+              <path class="dg__e" data-de d="M333 170 H362 Q370 170 370 162 V106 Q370 98 378 98 H407" />
+              <path class="dg__e" data-de d="M333 170 H407" />
+              <path class="dg__e dg__e--ok" data-de d="M527 170 H600" />
+              <path class="dg__e" data-de d="M467 194 V234 Q467 242 475 242 H600" />
+              <path class="dg__flow" data-flow pathLength="100" d="M140 170 H213" />
+              <path class="dg__flow" data-flow pathLength="100" d="M527 170 H600" />
+            </g>
+            <g class="dg__arrows">
+              <path class="dg__ah" data-da d="M207 166.5 L213 170 L207 173.5" />
+              <path class="dg__ah" data-da d="M401 94.5 L407 98 L401 101.5" />
+              <path class="dg__ah" data-da d="M401 166.5 L407 170 L401 173.5" />
+              <path class="dg__ah dg__ah--ok" data-da d="M594 166.5 L600 170 L594 173.5" />
+              <path class="dg__ah" data-da d="M594 238.5 L600 242 L594 245.5" />
+            </g>
+            <g class="dg__nodes">
+              <g class="dg__node" data-dn>
+              <rect x="20" y="146" width="120" height="48" rx="4" />
+              <circle cx="34" cy="163" r="2.5" />
+              <text class="n" x="44" y="167">Frontend</text>
+              <text class="s" x="34" y="184">Next.js · edge</text>
+            </g>
+              <g class="dg__node" data-dn>
+              <rect x="213" y="146" width="120" height="48" rx="4" />
+              <circle cx="227" cy="163" r="2.5" />
+              <text class="n" x="237" y="167">API Gateway</text>
+              <text class="s" x="227" y="184">Envoy · 12.5k rps</text>
+            </g>
+              <g class="dg__node" data-dn>
+              <rect x="407" y="74" width="120" height="48" rx="4" />
+              <circle cx="421" cy="91" r="2.5" />
+              <text class="n" x="431" y="95">Auth Service</text>
+              <text class="s" x="421" y="112">OIDC · 1.8 ms</text>
+            </g>
+              <g class="dg__node" data-dn>
+              <rect x="407" y="146" width="120" height="48" rx="4" />
+              <circle cx="421" cy="163" r="2.5" />
+              <text class="n" x="431" y="167">Ledger Service</text>
+              <text class="s" x="421" y="184">6 replicas</text>
+            </g>
+              <g class="dg__node" data-dn>
+              <rect x="600" y="146" width="120" height="48" rx="4" />
+              <circle cx="614" cy="163" r="2.5" />
+              <text class="n" x="624" y="167">Postgres</text>
+              <text class="s" x="614" y="184">Postgres 16</text>
+            </g>
+              <g class="dg__node" data-dn>
+              <rect x="600" y="218" width="120" height="48" rx="4" />
+              <circle cx="614" cy="235" r="2.5" />
+              <text class="n" x="624" y="239">Redis</text>
+              <text class="s" x="614" y="256">Sessions · cache</text>
+            </g>
+            </g>
+            <text class="dg__tag dg__tag--ok" data-tag x="563.5" y="162" text-anchor="middle">only path</text>
+            <g class="dg__deny" data-deny>
+              <path class="dg__e dg__e--deny" d="M527 98 H652 Q660 98 660 106 V146" />
+              <text class="dg__tag dg__tag--deny" x="593.5" y="90" text-anchor="middle">denied by CV-001</text>
+              <g class="dg__mark" data-mark>
+                <circle cx="660" cy="126" r="8" />
+                <path d="M657 123 l6 6 M663 123 l-6 6" />
+              </g>
+            </g>
+            <line class="dg__sweep" data-sweep x1="20" x2="20" y1="34" y2="292" />
+            <circle class="dg__pk dg__pk--ok" data-pk-ok r="3.6" cx="527" cy="170" />
+            <circle class="dg__pk dg__pk--bad" data-pk-bad r="3.6" cx="527" cy="98" />
+          </svg>
+                    <div class="cv__msg" data-msg>
+                      <div class="cv__msg-h"><svg aria-hidden="true"><use href="#i-slack" /></svg><span>#arch-decisions</span><b data-msg-st>CV-001 derived</b></div>
+                      <p class="cv__msg-t" data-msg-t data-text="Only the Ledger Service should touch Postgres.">Only the Ledger Service should touch Postgres.</p>
+                      <i class="cv__msg-scan" aria-hidden="true"></i>
+                    </div>
+                  </div>
+                  <div class="dg-rules">
+                    <p class="dg-rules__h"><span>Derived on save</span><span>from your Slack and GitHub</span></p>
+                    <div class="dg-rules__g">
+                      <div class="dg-rule is-on" data-drule><b>CV-001</b>Only Ledger Service may touch Postgres<span class="dg-rule__src"><svg><use href="#i-slack" /></svg>#arch-decisions · 14 messages</span></div>
+                      <div class="dg-rule is-on" data-drule><b>CV-002</b>Service calls go through the API Gateway<span class="dg-rule__src"><svg><use href="#i-pr" /></svg>meridianpay/gateway-config#212</span></div>
+                      <div class="dg-rule is-on" data-drule><b>CV-003</b>Tokens are validated by Auth Service only<span class="dg-rule__src"><svg><use href="#i-pr" /></svg>meridianpay/platform#188</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 1 · Developmental -->
+                <div class="scr" data-scr>
+                  <div class="scr__top">
+                    <div><h3 class="scr__t">Developmental Architecture</h3><p class="scr__d">The order of work, as stages and dependencies.</p></div>
+                    <div class="scr__act"><span class="btn btn--sm btn--primary">Save flow</span></div>
+                  </div>
+                  <div class="stg">
+                    <article class="st" data-st><p class="st__n">Stage 01</p><h4>Auth API</h4><p>Identity validation and token exchange.</p><div class="st__meta"><span class="badge badge--accent">Deployed</span><span>v1.12.0</span></div></article>
+                    <article class="st" data-st><p class="st__n">Stage 02</p><h4>Core Routing</h4><p>L7 routing and dynamic path fallback.</p><div class="st__meta"><span class="badge badge--info">Validated</span><span>v3.4.1</span></div></article>
+                    <article class="st" data-st><p class="st__n">Stage 03</p><h4>Data Persistence</h4><p>Distributed state stores and mutation logs.</p><div class="st__meta"><span class="badge badge--warn">In progress</span><span>v2.0.0-rc</span></div></article>
+                    <article class="st" data-st><p class="st__n">Stage 04</p><h4>Edge Distribution</h4><p>Edge cache warm-up and TLS termination.</p><div class="st__meta"><span class="badge">Queued</span><span>64 PoPs</span></div></article>
+                  </div>
+                  <svg class="stg__cycle" viewBox="0 0 880 80" fill="none" aria-hidden="true">
+                    <path data-cycle d="M780 2 C 780 76, 100 76, 100 8" />
+                    <path data-cycle d="M93 17 L100 6 L108 16" />
+                  </svg>
+                  <p class="stg__err" data-err><svg><use href="#i-warn" /></svg>The development order cannot contain a cycle.</p>
+                </div>
+
+                <!-- 2 · Knowledge Hub -->
+                <div class="scr" data-scr>
+                  <h3 class="scr__t">Knowledge Hub</h3>
+                  <p class="scr__d">Documents you upload and decisions found in Slack and GitHub become the rules your agents follow.</p>
+                  <div class="appwin__tabs"><span>Documents <i>3</i></span><span class="is-on">Rules <i>6</i></span></div>
+                  <div class="rules">
+                  <div class="rule">
+                    <div class="rule__head"><span class="rule__ref">D-014</span><span class="badge badge--info">decision</span><span class="badge badge--danger">high</span><span class="rule__src"><svg><use href="#i-slack" /></svg>#arch-decisions</span></div>
+                    <p class="rule__title">All database access goes through Ledger Service</p>
+                  </div>
+                  <div class="rule">
+                    <div class="rule__head"><span class="rule__ref">D-017</span><span class="badge badge--info">decision</span><span class="badge badge--danger">high</span><span class="rule__src"><svg><use href="#i-pr" /></svg>meridianpay/gateway-config#212</span></div>
+                    <p class="rule__title">Service-to-service calls go through the API Gateway</p>
+                  </div>
+                  <div class="rule">
+                    <div class="rule__head"><span class="rule__ref">R-021</span><span class="badge badge--accent">requirement</span><span class="badge badge--danger">high</span><span class="rule__src"><svg><use href="#i-file" /></svg>System_Requirement_Spec_v2.4.pdf</span></div>
+                    <p class="rule__title">Tokens are validated by Auth Service only</p>
+                  </div>
+                  <div class="rule rule--old">
+                    <div class="rule__head"><span class="rule__ref">D-009</span><span class="badge badge--info">decision</span><span class="badge">Superseded</span><span class="rule__src"><svg><use href="#i-slack" /></svg>#backend</span></div>
+                    <p class="rule__title">Frontend may read from replicas directly</p>
+                  </div>
+                </div>
+                </div>
+
+                <!-- 3 · Integrations -->
+                <div class="scr" data-scr>
+                  <h3 class="scr__t">Integrations</h3>
+                  <p class="scr__d">Connect the places your team decides things. Read-only; you choose the sources.</p>
+                  <div class="ints">
+                    <article class="int" data-int>
+                      <header><span class="feed__ic"><svg><use href="#i-slack" /></svg></span><div><p class="int__n">Slack</p><p class="int__a">meridianpay.slack.com</p></div><span class="badge badge--accent">Connected</span></header>
+                      <ul class="srcs">
+                        <li><span>#arch-decisions</span><i class="tg" data-tg="1"><b></b></i></li>
+                        <li><span>#backend</span><i class="tg" data-tg="1"><b></b></i></li>
+                        <li><span>#frontend</span><i class="tg" data-tg="0"><b></b></i></li>
+                        <li><span>#incidents</span><i class="tg" data-tg="0"><b></b></i></li>
+                      </ul>
+                      <footer><span>Read-only · synced 2 min ago</span><span class="btn btn--sm btn--secondary">Sync now</span></footer>
+                      <p class="int__res" data-res>14 messages read · 2 decisions extracted · D-025 supersedes D-011</p>
+                    </article>
+                    <article class="int" data-int>
+                      <header><span class="feed__ic"><svg><use href="#i-pr" /></svg></span><div><p class="int__n">GitHub</p><p class="int__a">github.com/meridianpay</p></div><span class="badge badge--accent">Connected</span></header>
+                      <ul class="srcs">
+                        <li><span>meridianpay/platform</span><i class="tg" data-tg="1"><b></b></i></li>
+                        <li><span>meridianpay/gateway-config</span><i class="tg" data-tg="1"><b></b></i></li>
+                        <li><span>meridianpay/infra-terraform</span><i class="tg" data-tg="0"><b></b></i></li>
+                        <li><span>meridianpay/docs</span><i class="tg" data-tg="0"><b></b></i></li>
+                      </ul>
+                      <footer><span>PRs, reviews, issues · synced 2 min ago</span><span class="btn btn--sm btn--secondary">Sync now</span></footer>
+                      <p class="int__res" data-res>3 pull requests read · D-017 linked to gateway-config#212</p>
+                    </article>
+                  </div>
+                </div>
+
+                <!-- 4 · Developer & MCP -->
+                <div class="scr" data-scr>
+                  <div class="scr__top">
+                    <div><h3 class="scr__t">Developer &amp; MCP</h3><p class="scr__d">Give each developer a key, then connect their coding agent.</p></div>
+                    <div class="scr__act"><span class="btn btn--sm btn--primary">Generate key</span></div>
+                  </div>
+                  <div class="keys">
+                    <div class="krow krow--h"><span>Identifier</span><span>Key</span><span>Last used</span><span></span></div>
+                    <div class="krow" data-key><span><i class="dot"></i>Claude Code — Maya</span><span class="krow__k">axis_live_ ··············· <b>3f9a</b></span><span>12 min ago</span><span class="krow__r">Revoke</span></div>
+                    <div class="krow" data-key><span><i class="dot"></i>Cursor — Dev</span><span class="krow__k">axis_live_ ··············· <b>88c1</b></span><span>1 min ago</span><span class="krow__r">Revoke</span></div>
+                    <div class="krow" data-key><span><i class="dot"></i>CI pipeline</span><span class="krow__k">axis_live_ ··············· <b>e140</b></span><span>4 days ago</span><span class="krow__r">Revoke</span></div>
+                  </div>
+                  <div class="mcp" data-mcp>
+                    <div class="mcp__bar"><div class="mcp__tabs"><span class="is-on">Claude Code</span><span>Cursor</span><span>Antigravity</span></div><span class="mcp__where">Run once in your terminal</span></div>
+                    <pre class="mcp__pre" data-snip data-text="claude mcp add --transport http axis https://mcp.axis.example/mcp \
+  --header &quot;Authorization: Bearer &lt;YOUR_API_KEY&gt;&quot;">claude mcp add --transport http axis https://mcp.axis.example/mcp \
+  --header "Authorization: Bearer &lt;YOUR_API_KEY&gt;"</pre>
+                  </div>
+                </div>
+
+                <!-- 5 · Audit -->
+                <div class="scr" data-scr>
+                  <h3 class="scr__t">Audit Logs</h3>
+                  <p class="scr__d">Every decision an agent asked about, and what the developer answered.</p>
+                  <div class="appwin__tabs"><span class="is-on">All</span><span>Decisions</span><span>Context</span><span>Drift</span></div>
+                  <div class="aud">
+                    <div class="arow" data-arow><span class="arow__t">26 min</span><div><p><b>Claude Code</b><i>D-014</i></p><p class="arow__q">Query the orders table directly from the React dashboard component</p></div><span class="badge badge--danger">Declined</span></div>
+                    <div class="arow" data-arow><span class="arow__t">3 h</span><div><p><b>Cursor</b><i>D-025</i></p><p class="arow__q">Add a REST endpoint for the internal billing service</p></div><span class="badge badge--warn">Override</span></div>
+                    <div class="arow" data-arow><span class="arow__t">5 h</span><div><p><b>Claude Code</b><i>R-021</i></p><p class="arow__q">Implement token refresh in the session module</p></div><span class="badge badge--accent">Context</span></div>
+                    <div class="arow" data-arow><span class="arow__t">9 h</span><div><p><b>GitHub PR #231</b><i>D-017</i></p><p class="arow__q">Direct HTTP call from Auth Service to Ledger Service</p></div><span class="badge badge--warn">Drift</span></div>
+                    <div class="arow" data-arow><span class="arow__t">2 d</span><div><p><b>A.X.I.S.</b></p><p class="arow__q">Slack sync: 14 messages → 2 decisions extracted</p></div><span class="badge">System</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Marquee -->
+      <section class="strip" aria-label="Works with" data-strip>
+        <div class="strip__track" data-strip-track>
+          <div class="strip__group">
+            <span>Slack</span><i></i><span>GitHub</span><i></i><span>Model Context Protocol</span><i></i><span>Claude Code</span><i></i><span>Cursor</span><i></i><span>Antigravity</span><i></i><span>Traceability graph</span><i></i><span>Human in the loop</span><i></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- The gap -->
+      <section class="problem" id="problem">
+        <div class="wrap problem__in">
+          <p class="eyebrow">The gap</p>
+          <p class="statement" data-statement>
+            Decisions live in Slack threads. Constraints live in pull request reviews. Your coding agent sees
+            <mark>neither</mark>, so it writes clean code that breaks what the team already agreed, and a senior
+            engineer spends their Friday finding out.
+          </p>
+
+          <div class="gap" data-compare>
+            <div class="gap__head" aria-hidden="true">
+              <div class="gap__side gap__side--a"><span class="eyebrow">Today</span><span class="badge badge--danger">Drift</span></div>
+              <span></span>
+              <div class="gap__side"><span class="badge badge--accent">Aligned</span><span class="eyebrow">With A.X.I.S.</span></div>
+            </div>
+            <ol class="gap__rows" data-gap-rows>
+              <li class="gap__row" data-gap-row>
+                <p class="gap__a"><span class="gap__l">Today</span>The agent proposes a direct database call.</p>
+                <span class="gap__n">01</span>
+                <p class="gap__b"><span class="gap__l">With A.X.I.S.</span>The agent asks the graph before it writes.</p>
+              </li>
+              <li class="gap__row" data-gap-row>
+                <p class="gap__a"><span class="gap__l">Today</span>A reviewer catches it in the PR, days later.</p>
+                <span class="gap__n">02</span>
+                <p class="gap__b"><span class="gap__l">With A.X.I.S.</span>The conflict surfaces with its source, before any code exists.</p>
+              </li>
+              <li class="gap__row" data-gap-row>
+                <p class="gap__a"><span class="gap__l">Today</span>Rewrite, re-review, and the sprint slips.</p>
+                <span class="gap__n">03</span>
+                <p class="gap__b"><span class="gap__l">With A.X.I.S.</span>The developer answers yes or no. Nothing is silent.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- A decision, end to end -->
+      <section class="flow" aria-labelledby="flow-t" data-decision>
+        <div class="wrap">
+          <p class="eyebrow" id="flow-t">A decision, end to end</p>
+          <ol class="flow__row">
+            <li class="flow__n" data-flow-n><span class="flow__k">01</span><b>Sources</b><span>Slack threads, pull requests and the SRS you upload.</span></li>
+            <li class="flow__a" aria-hidden="true"><svg viewBox="0 0 64 10" preserveAspectRatio="none"><path class="flow__line" d="M0 5H60" /><path class="flow__head" d="M55 1.5 60 5 55 8.5" /></svg><i class="flow__dot"></i></li>
+            <li class="flow__n" data-flow-n><span class="flow__k">02</span><b>Graph</b><span>Each decision becomes a rule with its source and status.</span></li>
+            <li class="flow__a" aria-hidden="true"><svg viewBox="0 0 64 10" preserveAspectRatio="none"><path class="flow__line" d="M0 5H60" /><path class="flow__head" d="M55 1.5 60 5 55 8.5" /></svg><i class="flow__dot"></i></li>
+            <li class="flow__n" data-flow-n><span class="flow__k">03</span><b>Check</b><span>Every agent request is checked against the active rules.</span></li>
+            <li class="flow__a" aria-hidden="true"><svg viewBox="0 0 64 10" preserveAspectRatio="none"><path class="flow__line" d="M0 5H60" /><path class="flow__head" d="M55 1.5 60 5 55 8.5" /></svg><i class="flow__dot"></i></li>
+            <li class="flow__n" data-flow-n><span class="flow__k">04</span><b>Your agent</b><span>Claude Code, Cursor or Antigravity, over MCP.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="how" id="how" data-how>
+        <div class="how__pin" data-how-pin>
+          <div class="wrap how__wrap">
+            <header class="how__head">
+              <p class="eyebrow">How it works</p>
+              <h2 class="h2" data-split>From thread to guardrail <span class="soft">in three steps.</span></h2>
+            </header>
+
+            <div class="how__body">
+              <div class="steps" data-steps>
+                <ol class="steps__list">
+                  <li class="step is-active" data-step>
+                    <span class="step__n">01</span>
+                    <div>
+                      <h3>Collect</h3>
+                      <p>Connect Slack and GitHub, or upload an SRS. A.X.I.S. reads the threads, reviews and documents where decisions actually get made.</p>
+                    </div>
+                  </li>
+                  <li class="step" data-step>
+                    <span class="step__n">02</span>
+                    <div>
+                      <h3>Understand</h3>
+                      <p>Decisions become rules in a traceability graph, each linked to its source. The latest decision wins; older ones are marked superseded.</p>
+                    </div>
+                  </li>
+                  <li class="step" data-step>
+                    <span class="step__n">03</span>
+                    <div>
+                      <h3>Govern</h3>
+                      <p>Before an agent writes code, its request is checked against the graph. On a conflict the developer answers yes or no, and it is recorded.</p>
+                    </div>
+                  </li>
+                </ol>
+                <div class="steps__rail" aria-hidden="true"><i data-rail></i></div>
+              </div>
+
+              <div class="stage card" data-stage>
+                <div class="stage__bar"><span>Illustrative example</span><span>Meridian Pay</span></div>
+                <div class="stage__body">
+                  <!-- Panel 1: collect (live feed: see src/anim/feed.ts) -->
+                  <div class="panel" data-panel="0">
+                    <div class="live" data-live>
+                      <div class="live__src" role="group" aria-label="Sources">
+                        <span class="live__lbl">Sources</span>
+                        <button type="button" class="src is-on" data-src="slack" aria-pressed="true"><i></i><svg aria-hidden="true"><use href="#i-slack" /></svg>Slack</button>
+                        <button type="button" class="src is-on" data-src="github" aria-pressed="true"><i></i><svg aria-hidden="true"><use href="#i-pr" /></svg>GitHub</button>
+                        <button type="button" class="src is-on" data-src="srs" aria-pressed="true"><i></i><svg aria-hidden="true"><use href="#i-file" /></svg>SRS</button>
+                        <span class="live__hint">Try switching one off</span>
+                      </div>
+                      <ul class="live__feed">
+                        <li class="ev is-hit" data-ev data-src="slack" data-kind="decision" data-rule="0">
+                          <span class="feed__ic"><svg aria-hidden="true"><use href="#i-slack" /></svg></span>
+                          <div class="ev__b"><p class="feed__meta">#arch-decisions · Priya N. · 2m</p><p class="ev__t" data-t>Decision: all DB access goes through Ledger Service.</p></div>
+                          <span class="ev__st" data-st><span class="badge badge--info">decision</span></span>
+                          <i class="ev__scan" aria-hidden="true"></i>
+                        </li>
+                        <li class="ev is-skip" data-ev data-src="slack" data-kind="none">
+                          <span class="feed__ic"><svg aria-hidden="true"><use href="#i-slack" /></svg></span>
+                          <div class="ev__b"><p class="feed__meta">#backend · Marcus T. · 4m</p><p class="ev__t" data-t>Anyone up for lunch on Thursday?</p></div>
+                          <span class="ev__st" data-st><span class="badge">ignored</span></span>
+                          <i class="ev__scan" aria-hidden="true"></i>
+                        </li>
+                        <li class="ev is-hit" data-ev data-src="github" data-kind="decision" data-rule="1">
+                          <span class="feed__ic"><svg aria-hidden="true"><use href="#i-pr" /></svg></span>
+                          <div class="ev__b"><p class="feed__meta">meridianpay/gateway-config#212 · Dana K. · review</p><p class="ev__t" data-t>Blocking: service calls must go via the API Gateway.</p></div>
+                          <span class="ev__st" data-st><span class="badge badge--info">decision</span></span>
+                          <i class="ev__scan" aria-hidden="true"></i>
+                        </li>
+                        <li class="ev is-hit" data-ev data-src="srs" data-kind="requirement" data-rule="2">
+                          <span class="feed__ic"><svg aria-hidden="true"><use href="#i-file" /></svg></span>
+                          <div class="ev__b"><p class="feed__meta">System_Requirement_Spec_v2.4.pdf · §4.2.1 · uploaded</p><p class="ev__t" data-t>Tokens are validated by Auth Service only.</p></div>
+                          <span class="ev__st" data-st><span class="badge badge--accent">requirement</span></span>
+                          <i class="ev__scan" aria-hidden="true"></i>
+                        </li>
+                      </ul>
+                      <div class="live__rules">
+                        <p class="live__rh"><span>Rules found</span><span data-count>3 / 3</span></p>
+                        <div class="live__rg">
+                          <div class="lr is-on" data-lr><b>D-014</b>All database access goes through Ledger Service</div>
+                          <div class="lr is-on" data-lr><b>D-017</b>Service-to-service calls go through the API Gateway</div>
+                          <div class="lr is-on" data-lr><b>R-021</b>Tokens are validated by Auth Service only</div>
+                        </div>
+                      </div>
+                      <p class="live__foot">Read-only access · only the channels and repos you choose</p>
+                      <i class="live__dot" aria-hidden="true"></i>
+                    </div>
+                  </div>
+
+                  <!-- Panel 2: understand (draggable: see src/anim/graph.ts) -->
+                  <div class="panel" data-panel="1">
+                    <div class="graph-wrap" data-graph-wrap>
+                      <svg class="graph" data-graph viewBox="0 0 620 310" role="group" aria-label="Traceability graph: a Slack thread and a pull request both lead to rule D-014, which supersedes the older rule D-009 and applies to the Ledger Service component. Drag a node to rearrange it.">
+                        <g fill="none">
+                          <path class="edge" data-edge pathLength="1" data-key="slack-rule" data-from="slack" data-to="rule" />
+                          <path class="edge" data-edge pathLength="1" data-key="gh-rule" data-from="gh" data-to="rule" />
+                          <path class="edge edge--hot" data-edge pathLength="1" data-key="rule-comp" data-from="rule" data-to="comp" />
+                          <path class="edge edge--sup" data-edge data-late data-key="rule-old" data-from="rule" data-to="old" />
+                        </g>
+                        <text class="edge-label" data-late data-for="rule-old">supersedes</text>
+                        <text class="edge-label" data-late data-for="rule-comp">applies to</text>
+
+                        <g class="gn" data-gn="slack" tabindex="0">
+                          <g class="node" data-node>
+                            <rect width="170" height="44" rx="6" />
+                            <text class="t-ref" x="14" y="19">#arch-decisions</text>
+                            <text class="t-sub" x="14" y="34">slack · thread</text>
+                          </g>
+                        </g>
+                        <g class="gn" data-gn="gh" tabindex="0">
+                          <g class="node" data-node>
+                            <rect width="170" height="44" rx="6" />
+                            <text class="t-ref" x="14" y="19">gateway-config#212</text>
+                            <text class="t-sub" x="14" y="34">github · PR review</text>
+                          </g>
+                        </g>
+                        <g class="gn" data-gn="rule" tabindex="0">
+                          <g class="node node--rule" data-node>
+                            <rect width="198" height="102" rx="8" />
+                            <text class="t-ref" x="16" y="28">D-014</text>
+                            <text class="t-state" data-state x="182" y="28" text-anchor="end">ACTIVE</text>
+                            <text x="16" y="54">All DB access goes</text>
+                            <text x="16" y="71">through Ledger Service</text>
+                            <text class="t-sub" x="16" y="90">decision · high</text>
+                          </g>
+                        </g>
+                        <g class="gn" data-gn="old" tabindex="0">
+                          <g class="node node--old" data-node>
+                            <rect width="156" height="62" rx="6" />
+                            <text class="t-ref" x="14" y="22">D-009</text>
+                            <text class="t-sub" x="14" y="39">SUPERSEDED</text>
+                            <text class="t-sub" x="14" y="53">Direct replica reads</text>
+                          </g>
+                        </g>
+                        <g class="gn" data-gn="comp" tabindex="0">
+                          <g class="node" data-node>
+                            <rect width="140" height="52" rx="6" />
+                            <text class="t-ref" x="14" y="22">Ledger Service</text>
+                            <text class="t-sub" x="14" y="38">component · service</text>
+                          </g>
+                        </g>
+                      </svg>
+                      <p class="graph__hint"><span>Drag any node. The connections follow.</span><button type="button" class="res__again" data-graph-reset hidden>Reset layout</button></p>
+                    </div>
+                  </div>
+
+                  <!-- Panel 3: govern -->
+                  <div class="panel" data-panel="2">
+                    <div class="term" data-term>
+                      <div class="term__bar"><span><i class="dot"></i>Claude Code</span><span>MCP · axis</span></div>
+                      <div class="term__body">
+                        <p class="term__line"><span class="t-prompt">›</span><span data-type data-text="Query the orders table directly from the React frontend">Query the orders table directly from the React frontend</span><b class="caret" data-caret></b></p>
+                        <p class="term__line t-dim" data-check>Checking against the A.X.I.S. graph…</p>
+                        <div class="term__alert" data-alert>
+                          <div class="term__row"><span class="badge badge--warn">Conflict</span><span class="term__ref">D-014</span></div>
+                          <p class="term__title">All database access goes through Ledger Service</p>
+                          <p class="term__src">source · #arch-decisions · active</p>
+                          <div class="term__ask" data-ask>
+                            <span>Proceed anyway?</span>
+                            <div class="term__actions">
+                              <button type="button" class="btn btn--sm btn--primary" data-choice="no">No</button>
+                              <button type="button" class="btn btn--sm btn--secondary" data-choice="yes">Yes</button>
+                            </div>
+                          </div>
+                          <div class="res" data-res="no" hidden>
+                            <p class="res__h" data-rl><svg aria-hidden="true"><use href="#i-check" /></svg>Blocked. Nothing was written.</p>
+                            <pre class="res__code" data-rl><span class="t-prompt">›</span> Claude Code is rerouting through Ledger Service
+<span class="del">- db.query('SELECT * FROM orders')</span>
+<span class="add">+ await ledger.orders.list(userId)</span></pre>
+                            <p class="res__f" data-rl><span>Logged to audit · D-014 · declined</span><button type="button" class="res__again" data-again>Try yes</button></p>
+                          </div>
+                          <div class="res" data-res="yes" hidden>
+                            <p class="res__h res__h--warn" data-rl><svg aria-hidden="true"><use href="#i-warn" /></svg>Override recorded. Claude Code goes ahead.</p>
+                            <pre class="res__code" data-rl><span class="t-prompt">›</span> Writing a direct query from the frontend
+<span class="del">- await ledger.orders.list(userId)</span>
+<span class="warn">+ db.query('SELECT * FROM orders')</span></pre>
+                            <p class="res__f" data-rl><span>Logged to audit · D-014 · overridden · flagged</span><button type="button" class="res__again" data-again>Try no</button></p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The app -->
+      <section class="product" id="product">
+        <div class="wrap">
+          <header class="sec-head">
+            <p class="eyebrow">The app</p>
+            <h2 class="h2" data-split>Everything a tech lead needs. <span class="soft">Nothing they don't.</span></h2>
+            <p class="lede">A desktop app for the people who set direction. Developers never open it; they just work in their agent.</p>
+          </header>
+
+          <div class="feats" data-feats>
+            <article class="feat card" data-feat>
+              <div class="feat__art"><svg class="il" viewBox="0 0 320 160" fill="none" aria-hidden="true" data-art="structural">
+  <path class="il-l" d="M100 108H122M198 108H220"/>
+  <path class="il-l" d="M118 104.5 122 108 118 111.5M216 104.5 220 108 216 111.5"/>
+  <path class="il-l il-acc" d="M258 94V66"/><path class="il-l il-acc" d="M254.5 71 258 66 261.5 71"/>
+  <g class="il-n"><rect class="il-b" x="24" y="94" width="76" height="28" rx="5"/><text class="il-t il-c0" x="62" y="111.6">Frontend</text></g><g class="il-n"><rect class="il-b" x="122" y="94" width="76" height="28" rx="5"/><text class="il-t il-c0" x="160" y="111.6">Gateway</text></g><g class="il-n"><rect class="il-b" x="220" y="94" width="76" height="28" rx="5"/><text class="il-t il-c0" x="258" y="111.6">Ledger</text></g><g class="il-n"><rect class="il-b" x="220" y="38" width="76" height="28" rx="5"/><text class="il-t il-c0" x="258" y="55.6">Postgres</text></g>
+  <g class="il-fade"><path class="il-dash" d="M62 94V52H220"/><text class="il-m il-bad" x="72" y="45">CV-001</text>
+  <circle class="il-x" cx="141" cy="52" r="6.5"/><path class="il-xm" d="M138.2 49.2l5.6 5.6M143.8 49.2l-5.6 5.6"/></g>
+  <path class="il-route" data-r="ok" d="M62 108H258V68"/><path class="il-route" data-r="bad" d="M62 94V52H134"/><circle class="il-pk il-pk--ok" r="2.8"/><circle class="il-pk il-pk--bad" r="2.8"/>
+</svg></div>
+              <h3>Structural canvas</h3>
+              <p>Draw the architecture you intend. Saving a version generates its rules, like "only Ledger Service may touch Postgres".</p>
+            </article>
+            <article class="feat card" data-feat>
+              <div class="feat__art"><svg class="il" viewBox="0 2.5 320 160" fill="none" aria-hidden="true" data-art="developmental">
+  <path class="il-l" d="M80 104C88 104 88 82 96 82M152 82C160 82 160 60 168 60M224 60C232 60 232 38 240 38"/>
+  <g class="il-n"><rect class="il-b" x="24" y="91" width="56" height="26" rx="5"/><text class="il-t il-c0" x="52" y="107.6">Schema</text></g><g class="il-n"><rect class="il-b" x="96" y="69" width="56" height="26" rx="5"/><text class="il-t il-c0" x="124" y="85.6">API</text></g><g class="il-n"><rect class="il-b" x="168" y="47" width="56" height="26" rx="5"/><text class="il-t il-c0" x="196" y="63.6">UI</text></g><g class="il-n"><rect class="il-b" x="240" y="25" width="56" height="26" rx="5"/><text class="il-t il-c0" x="268" y="41.6">Ship</text></g>
+  <g class="il-fade"><path class="il-dash" d="M268 51V134H52V117"/><text class="il-m il-bad" x="176" y="128">cycle rejected</text>
+  <circle class="il-x" cx="160" cy="134" r="6"/><path class="il-xm" d="M157.3 131.3l5.4 5.4M162.7 131.3l-5.4 5.4"/></g>
+  <path class="il-route" data-r="ok" d="M52 104H80C88 104 88 82 96 82H152C160 82 160 60 168 60H224C232 60 232 38 240 38H268"/><path class="il-route" data-r="bad" d="M268 51V134H167"/><circle class="il-pk il-pk--ok" r="2.8"/><circle class="il-pk il-pk--bad" r="2.8"/>
+</svg></div>
+              <h3>Developmental canvas</h3>
+              <p>Lay out the order of work. Circular dependencies are rejected before they reach anyone's plan.</p>
+            </article>
+            <article class="feat card" data-feat>
+              <div class="feat__art"><svg class="il" viewBox="0 0 320 160" fill="none" aria-hidden="true" data-art="sources">
+  <path class="il-l il-acc" d="M156 57C178 57 178 72 200 72M156 103C178 103 178 88 200 88"/>
+  <g class="il-n"><rect class="il-b" x="24" y="40" width="132" height="34" rx="5"/><svg x="34" y="49" width="16" height="16" class="il-logo"><use href="#logo-slack"/></svg><text class="il-t" x="58" y="60.6">#arch-decisions</text></g>
+  <g class="il-n"><rect class="il-b" x="24" y="86" width="132" height="34" rx="5"/><svg x="34" y="95" width="16" height="16" class="il-logo"><use href="#logo-github"/></svg><text class="il-t" x="58" y="106.6">api-gateway#212</text></g>
+  <g class="il-n"><rect class="il-b il-rule" x="200" y="50" width="96" height="60" rx="5"/><text class="il-m il-ok" x="211" y="67">D-014</text><text class="il-m il-ok" x="285" y="67" text-anchor="end">ACTIVE</text><text class="il-t" x="211" y="86">Postgres via</text><text class="il-t" x="211" y="100">Ledger Service</text></g>
+  <path class="il-route" data-r="a" d="M156 57C178 57 178 72 200 72"/><path class="il-route" data-r="b" d="M156 103C178 103 178 88 200 88"/><circle class="il-pk il-pk--ok" r="2.8"/><circle class="il-pk il-pk--ok" r="2.8"/>
+</svg></div>
+              <h3>Slack and GitHub</h3>
+              <p>Connect with read-only OAuth. You pick the channels and repos; nothing else is ingested.</p>
+            </article>
+            <article class="feat card" data-feat>
+              <div class="feat__art"><svg class="il" viewBox="0 0 320 160" fill="none" aria-hidden="true" data-art="knowledge">
+  <path class="il-l il-acc" d="M112 71C134 71 134 56 150 56M112 83C134 83 134 104 150 104"/>
+  <g class="il-n"><rect class="il-b" x="24" y="28" width="88" height="104" rx="5"/><text class="il-m" x="35" y="46">SRS.pdf</text>
+  <rect class="il-ln" x="35" y="57" width="62" height="3" rx="1.5"/><rect class="il-ln il-hot" x="35" y="69.5" width="66" height="3" rx="1.5"/><rect class="il-ln il-hot" x="35" y="81.5" width="58" height="3" rx="1.5"/><rect class="il-ln" x="35" y="94" width="64" height="3" rx="1.5"/><rect class="il-ln" x="35" y="106" width="40" height="3" rx="1.5"/></g>
+  <g class="il-n"><rect class="il-b" x="150" y="37" width="146" height="38" rx="5"/><text class="il-m il-ok" x="161" y="52">R-021</text><text class="il-t" x="161" y="66">Tokens validated by Auth</text></g>
+  <g class="il-n"><rect class="il-b" x="150" y="85" width="146" height="38" rx="5"/><text class="il-m il-ok" x="161" y="100">R-022</text><text class="il-t" x="161" y="114">Audit kept for 90 days</text></g>
+  <path class="il-route" data-r="a" d="M112 71C134 71 134 56 150 56"/><path class="il-route" data-r="b" d="M112 83C134 83 134 104 150 104"/><circle class="il-pk il-pk--ok" r="2.8"/><circle class="il-pk il-pk--ok" r="2.8"/>
+</svg></div>
+              <h3>Knowledge hub</h3>
+              <p>Upload SRS documents as PDF, DOCX or Markdown. Every extracted rule keeps a link back to where it came from.</p>
+            </article>
+            <article class="feat card" data-feat>
+              <div class="feat__art"><svg class="il" viewBox="0 0 320 160" fill="none" aria-hidden="true" data-art="mcp">
+  <path class="il-l" d="M176 80H190M190 47V113M190 47H214M190 80H214M190 113H214"/>
+  <g class="il-n"><rect class="il-b" x="24" y="30" width="152" height="100" rx="5"/>
+  <text class="il-m" x="36" y="47">.mcp.json</text><path class="il-l" d="M24 56H176"/>
+  <text class="il-c" x="36" y="74">{ "axis": {</text><text class="il-c" x="36" y="88">  "url": "…/mcp",</text><text class="il-c il-okt" x="36" y="102">  "key": "axk_••9f2c"</text><text class="il-c" x="36" y="116">} }</text></g>
+  <g class="il-n"><rect class="il-b" x="214" y="34" width="82" height="26" rx="5"/><text class="il-t il-c0" x="255" y="50.6">Claude Code</text></g><g class="il-n"><rect class="il-b" x="214" y="67" width="82" height="26" rx="5"/><text class="il-t il-c0" x="255" y="83.6">Cursor</text></g><g class="il-n"><rect class="il-b" x="214" y="100" width="82" height="26" rx="5"/><text class="il-t il-c0" x="255" y="116.6">Antigravity</text></g>
+  <path class="il-route" data-r="a" d="M176 80H190V47H214"/><path class="il-route" data-r="b" d="M176 80H214"/><path class="il-route" data-r="c" d="M176 80H190V113H214"/><circle class="il-pk il-pk--ok" r="2.8"/><circle class="il-pk il-pk--ok" r="2.8"/><circle class="il-pk il-pk--ok" r="2.8"/>
+</svg></div>
+              <h3>Developer &amp; MCP</h3>
+              <p>One revocable key per developer. Paste a single snippet into Claude Code, Cursor or Antigravity.</p>
+            </article>
+            <article class="feat card" data-feat>
+              <div class="feat__art"><svg class="il" viewBox="0 0 320 160" fill="none" aria-hidden="true" data-art="audit">
+  <g class="il-n"><rect class="il-b" x="24" y="30" width="272" height="100" rx="5"/>
+  <text class="il-m" x="38" y="49">TIME</text><text class="il-m" x="88" y="49">RULE</text><text class="il-m" x="142" y="49">ANSWER</text><text class="il-m" x="234" y="49">KEY</text>
+  <path class="il-l" d="M24 58H296"/></g>
+  <g class="il-n"><text class="il-c" x="38" y="78">10:42</text><text class="il-c il-okt" x="88" y="78">D-014</text><rect class="il-sq il-okf" x="142" y="71" width="7" height="7"/><text class="il-t" x="155" y="78">No · declined</text><text class="il-c" x="234" y="78">axk_9f2c</text></g>
+  <g class="il-n"><text class="il-c" x="38" y="96">11:08</text><text class="il-c il-okt" x="88" y="96">D-017</text><rect class="il-sq il-warnf" x="142" y="89" width="7" height="7"/><text class="il-t" x="155" y="96">Yes · flagged</text><text class="il-c" x="234" y="96">axk_41ab</text></g>
+  <g class="il-n"><text class="il-c" x="38" y="114">11:31</text><text class="il-c il-okt" x="88" y="114">R-021</text><rect class="il-sq il-okf" x="142" y="107" width="7" height="7"/><text class="il-t" x="155" y="114">No · declined</text><text class="il-c" x="234" y="114">axk_9f2c</text></g>
+  <rect class="il-tick" x="24" y="66" width="2.5" height="16"/>
+</svg></div>
+              <h3>Audit log</h3>
+              <p>Every yes and no from a coding agent is recorded with the rule, the agent and the key used.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Principles -->
+      <section class="principles" id="principles">
+        <div class="wrap">
+          <header class="sec-head">
+            <p class="eyebrow">Principles</p>
+            <h2 class="h2" data-split>Built so you can trust <span class="soft">what it says.</span></h2>
+          </header>
+          <div class="pr" data-pr>
+            <article class="pr__i" data-pr-i><span class="pr__n">01</span><h3>Every rule has a source</h3><p>Each rule links to the message, pull request or document it came from. If it can't point to a decision, it isn't a rule.</p></article>
+            <article class="pr__i" data-pr-i><span class="pr__n">02</span><h3>The latest decision wins</h3><p>When a new decision replaces an old one, the old rule is marked superseded, not deleted, so you can see how the thinking changed.</p></article>
+            <article class="pr__i" data-pr-i><span class="pr__n">03</span><h3>The developer answers</h3><p>On a conflict, the developer answers yes or no inside their own agent. Nothing is blocked or overridden silently.</p></article>
+            <article class="pr__i" data-pr-i><span class="pr__n">04</span><h3>Read-only by design</h3><p>Read-only OAuth, only the sources you choose, and developer keys that are stored hashed and can be revoked any time.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq" id="faq">
+        <div class="wrap faq__wrap">
+          <header class="sec-head faq__head">
+            <p class="eyebrow">FAQ</p>
+            <h2 class="h2" data-split>Fair questions.</h2>
+          </header>
+
+          <div class="faq__list" data-faq>
+            <div class="faq__item">
+              <h3><button type="button" aria-expanded="false" aria-controls="faq-1" id="faq-b1"><span>What is A.X.I.S.?</span><i class="plus" aria-hidden="true"></i></button></h3>
+              <div class="faq__panel" id="faq-1" role="region" aria-labelledby="faq-b1"><p>A company brain for AI coding agents. It reads where your team makes decisions (Slack, GitHub, uploaded documents and your architecture canvas), builds a traceability graph from them, and serves it to your agents over MCP, along with a semantic check on each request.</p></div>
+            </div>
+            <div class="faq__item">
+              <h3><button type="button" aria-expanded="false" aria-controls="faq-2" id="faq-b2"><span>Which tools does it work with?</span><i class="plus" aria-hidden="true"></i></button></h3>
+              <div class="faq__panel" id="faq-2" role="region" aria-labelledby="faq-b2"><p>Slack and GitHub as sources, plus SRS documents you upload. On the agent side, Claude Code, Cursor and Antigravity, or anything else that speaks MCP. We would rather do two sources well than ten badly.</p></div>
+            </div>
+            <div class="faq__item">
+              <h3><button type="button" aria-expanded="false" aria-controls="faq-3" id="faq-b3"><span>Does the developer stay in control?</span><i class="plus" aria-hidden="true"></i></button></h3>
+              <div class="faq__panel" id="faq-3" role="region" aria-labelledby="faq-b3"><p>Always. If a request breaks an active rule, the developer gets a yes or no question inside their own agent, and every answer is logged. A.X.I.S. never blocks or overrides anything silently.</p></div>
+            </div>
+            <div class="faq__item">
+              <h3><button type="button" aria-expanded="false" aria-controls="faq-4" id="faq-b4"><span>What if A.X.I.S. is down?</span><i class="plus" aria-hidden="true"></i></button></h3>
+              <div class="faq__panel" id="faq-4" role="region" aria-labelledby="faq-b4"><p>The agent keeps working and warns that context is unavailable. A failure on our side never blocks development.</p></div>
+            </div>
+            <div class="faq__item">
+              <h3><button type="button" aria-expanded="false" aria-controls="faq-5" id="faq-b5"><span>How is access handled?</span><i class="plus" aria-hidden="true"></i></button></h3>
+              <div class="faq__panel" id="faq-5" role="region" aria-labelledby="faq-b5"><p>Slack and GitHub connect over read-only OAuth, and only the sources you choose are ingested. Provider secrets stay on the server, never in the desktop app. Developer API keys are stored hashed and can be revoked at any time.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Waitlist CTA -->
+      <section class="cta" id="waitlist" data-cta>
+        <div class="wrap">
+          <div class="cta__card" data-cta-card>
+            <span class="cta__tile"><svg width="28" height="28" aria-hidden="true"><use href="#axis-mark" /></svg></span>
+            <h2 class="cta__title">Give your agents <span class="hl">the thread.</span></h2>
+            <p class="cta__sub">Join the waitlist. We will write once, when your invite is ready.</p>
+
+            <form class="wl" data-waitlist data-source="footer" novalidate>
+              <label class="sr-only" for="email-cta">Email address</label>
+              <div class="wl__field">
+                <input id="email-cta" class="wl__input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required />
+                <input class="wl__hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <button class="btn btn--primary wl__btn" type="submit" data-magnetic>
+                  <span class="btn__label">Join waitlist</span>
+                  <span class="btn__spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="wl__msg" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <footer class="foot">
+          <div class="wrap foot__markwrap" aria-hidden="true">
+            <div class="foot__mark" data-foot-mark>
+              <svg viewBox="0 0 1000 236" preserveAspectRatio="xMidYMax meet"><text x="0" y="222" textLength="1000" lengthAdjust="spacing">A<tspan class="dot">.</tspan>X<tspan class="dot">.</tspan>I<tspan class="dot">.</tspan>S<tspan class="dot dot--end">.</tspan></text></svg>
+            </div>
+          </div>
+          <div class="wrap foot__in">
+            <span>© 2026 A.X.I.S.</span>
+            <span class="foot__mid">Context for the agents that write your code.</span>
+            <div class="foot__end">
+              <button class="foot__theme" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" class="theme-icon"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" /></svg>
+                <span data-theme-label>Dark</span>
+              </button>
+              <a href="#top" data-top>Back to top ↑</a>
+            </div>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
